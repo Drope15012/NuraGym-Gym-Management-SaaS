@@ -9,7 +9,7 @@ export const memberSchema = z.object({
     name: z.string().min(2),
     email: z.string().email(),
     phone: z.string().optional(),
-    password: z.string().min(12),
+    password: z.string().min(12, 'Password must be at least 12 characters'),
     plan: z.string().optional(),
     startDate: z.string().optional(),
     emergencyContactName: z.string().optional(),
@@ -51,17 +51,7 @@ export async function createMember(req, res, next) {
       throw new AppError('Gym context is required', 400);
     }
 
-    const {
-      name,
-      email,
-      phone,
-      password,
-      plan,
-      startDate,
-      emergencyContactName,
-      emergencyPhone
-    } = req.validated.body;
-
+    const { name, email, phone, password, plan, startDate, emergencyContactName, emergencyPhone } = req.validated.body;
     const normalizedEmail = email.trim().toLowerCase();
     const passwordHash = await hashPassword(password);
     const memberId = randomUUID();
