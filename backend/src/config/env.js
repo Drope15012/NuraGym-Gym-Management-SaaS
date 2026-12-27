@@ -14,10 +14,10 @@ const schema = z.object({
   DB_PASSWORD: z.string().default(''),
   DB_NAME: z.string().default('nuragym'),
   DB_CONNECTION_LIMIT: z.coerce.number().int().positive().default(10),
-  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters'),
+  JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
   JWT_EXPIRES_IN: z.string().default('7d'),
   ADMIN_ID: z.string().default('admin'),
-  ADMIN_PASSWORD: z.string().min(5),
+  ADMIN_PASSWORD: z.string().min(12, 'ADMIN_PASSWORD must be at least 12 characters'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'http', 'debug']).default('info')
 });
