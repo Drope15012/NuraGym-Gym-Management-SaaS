@@ -9,7 +9,7 @@ export const memberSchema = z.object({
     name: z.string().min(2),
     email: z.string().email(),
     phone: z.string().optional(),
-    password: z.string().min(8).optional(),
+    password: z.string().min(12),
     plan: z.string().optional(),
     startDate: z.string().optional(),
     emergencyContactName: z.string().optional(),
@@ -51,12 +51,19 @@ export async function createMember(req, res, next) {
       throw new AppError('Gym context is required', 400);
     }
 
-    console.log('POST /api/members payload:', req.body);
+    const {
+      name,
+      email,
+      phone,
+      password,
+      plan,
+      startDate,
+      emergencyContactName,
+      emergencyPhone
+    } = req.validated.body;
 
-    const { name, email, phone, password, plan, startDate, emergencyContactName, emergencyPhone } = req.validated.body;
     const normalizedEmail = email.trim().toLowerCase();
-    const memberPassword = password || 'Welcome123!';
-    const passwordHash = await hashPassword(memberPassword);
+    const passwordHash = await hashPassword(password);
     const memberId = randomUUID();
 
     await pool.query(
