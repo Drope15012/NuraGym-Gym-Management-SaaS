@@ -6,7 +6,8 @@ import { hashPassword } from '../src/utils/password.js';
 
 test('super admin login ignores tenant slug validation', async () => {
   const originalQuery = pool.query;
-  const passwordHash = await hashPassword('15012');
+  const testPassword = 'TestOnly-Strong-Password-2026!';
+  const passwordHash = await hashPassword(testPassword);
 
   pool.query = async (sql, params = []) => {
     const normalized = sql.toLowerCase();
@@ -41,7 +42,7 @@ test('super admin login ignores tenant slug validation', async () => {
       validated: {
         body: {
           email: '15012@15012.com',
-          password: '15012',
+          password: testPassword,
           gym: 'ignored-tenant-slug'
         }
       }
